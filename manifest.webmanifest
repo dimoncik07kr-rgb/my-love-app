@@ -1,13 +1,1 @@
-{
-  "name": "МЫ ❤️",
-  "short_name": "МЫ ❤️",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fffaf7",
-  "theme_color": "#f8e6ed",
-  "description": "Наше маленькое общее пространство",
-  "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}
-  ]
-}
+{"name":"МЫ ❤️","short_name":"МЫ ❤️","start_url":"./","display":"standalone","background_color":"#fff2f6","theme_color":"#f8dce5","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}]}
