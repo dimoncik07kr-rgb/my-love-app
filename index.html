@@ -6,40 +6,214 @@
 <meta name="theme-color" content="#f8dce5">
 <link rel="manifest" href="manifest.webmanifest">
 <title>МЫ ❤️</title>
+
 <style>
-:root{--pink:#d96d91;--pale:#fff2f6;--ink:#563b47}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff7fa,#f8dce5);font-family:system-ui,Arial;color:var(--ink);min-height:100vh}
-main{max-width:620px;margin:auto;padding:22px 16px 40px}.card{background:#ffffffdf;border:1px solid #f1d5df;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #9b557018}
-h1{text-align:center;color:#b84f76;margin:10px 0 4px}.sub{text-align:center;margin:0 0 20px;color:#876b77}
-input,button{font:inherit;border-radius:12px;padding:12px;width:100%;margin:6px 0;border:1px solid #e7c5d1}
-button{background:var(--pink);color:white;border:0;font-weight:700}button.secondary{background:#f4e4ea;color:#744b5b}
-#chat{height:45vh;min-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px;background:#fff8fa;border-radius:14px}
-.msg{padding:10px 13px;border-radius:15px;background:#f5e3ea;max-width:85%;overflow-wrap:anywhere}
-.msg.mine{align-self:flex-end;background:#f6cbd9}.meta{font-size:11px;opacity:.7;margin-bottom:3px}
-.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{width:105px}
-small{display:block;line-height:1.45;color:#876b77}#status{font-size:13px;text-align:center;color:#876b77;min-height:20px}
-.hidden{display:none}
+:root {
+  --pink:#d96d91;
+  --pale:#fff2f6;
+  --ink:#563b47;
+}
+* { box-sizing:border-box }
+body {
+  margin:0;
+  background:linear-gradient(160deg,#fff7fa,#f8dce5);
+  font-family:system-ui,Arial;
+  color:var(--ink);
+  min-height:100vh;
+}
+main {
+  max-width:620px;
+  margin:auto;
+  padding:22px 16px 40px;
+}
+h1 {
+  text-align:center;
+  color:#b84f76;
+  margin:10px 0 4px;
+}
+.sub {
+  text-align:center;
+  color:#876b77;
+  margin:0 0 20px;
+}
+.card {
+  background:#ffffffdf;
+  border:1px solid #f1d5df;
+  border-radius:22px;
+  padding:18px;
+  margin:14px 0;
+  box-shadow:0 8px 24px #9b557018;
+}
+input,button {
+  font:inherit;
+  border-radius:12px;
+  padding:12px;
+  width:100%;
+  margin:6px 0;
+  border:1px solid #e7c5d1;
+}
+button {
+  background:var(--pink);
+  color:white;
+  border:0;
+  font-weight:700;
+  cursor:pointer;
+}
+button.secondary {
+  background:#f4e4ea;
+  color:#744b5b;
+}
+.hidden { display:none!important }
+.menu {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.menu button {
+  min-height:105px;
+  font-size:16px;
+  background:#fff;
+  color:#744b5b;
+  border:1px solid #efd2dc;
+  border-radius:18px;
+}
+.menu button span {
+  display:block;
+  font-size:29px;
+  margin-bottom:5px;
+}
+.row {
+  display:flex;
+  gap:8px;
+}
+.row input { flex:1;min-width:0 }
+.row button { width:105px }
+#chat {
+  height:45vh;
+  min-height:260px;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:8px;
+  background:#fff8fa;
+  border-radius:14px;
+}
+.msg {
+  padding:10px 13px;
+  border-radius:15px;
+  background:#f5e3ea;
+  max-width:85%;
+  overflow-wrap:anywhere;
+}
+.msg.mine {
+  align-self:flex-end;
+  background:#f6cbd9;
+}
+.meta {
+  font-size:11px;
+  opacity:.7;
+  margin-bottom:3px;
+}
+small {
+  display:block;
+  line-height:1.45;
+  color:#876b77;
+}
+#status {
+  font-size:13px;
+  text-align:center;
+  color:#876b77;
+  min-height:20px;
+}
 </style>
 </head>
-<body><main>
-<h1>МЫ ❤️</h1><p class="sub">Наш маленький общий мир</p>
+
+<body>
+<main>
+
+<h1>МЫ ❤️</h1>
+<p class="sub">Наш маленький общий мир</p>
+
 <section class="card" id="auth">
 <h3>Вход для двоих</h3>
-<input id="email" type="email" autocomplete="email" placeholder="Электронная почта">
-<input id="password" type="password" autocomplete="current-password" placeholder="Пароль (от 6 символов)">
-<div class="row"><button id="login">Войти</button><button id="register" class="secondary">Регистрация</button></div>
-<small>Создайте по отдельному аккаунту на каждом телефоне. Не используйте один пароль и не отправляйте его в чат.</small>
+<input id="email" type="email" placeholder="Электронная почта">
+<input id="password" type="password" placeholder="Пароль">
+<div class="row">
+<button id="login">Войти</button>
+<button id="register" class="secondary">Регистрация</button>
+</div>
+<small>У каждого должен быть свой аккаунт.</small>
 </section>
-<section class="card hidden" id="chatCard">
-<div class="row" style="align-items:center"><strong style="flex:1">Наш чат 💌</strong><button id="logout" class="secondary" style="width:100px">Выйти</button></div>
+
+<section id="home" class="hidden">
+<div class="card">
+<h2 style="text-align:center">Наш мир ❤️</h2>
+<p style="text-align:center">Место, где хранятся наши моменты</p>
+<div class="menu">
+<button data-page="chatPage"><span>💌</span>Наш чат</button>
+<button data-page="lettersPage"><span>✉️</span>Письма</button>
+<button data-page="calendarPage"><span>📅</span>Календарь</button>
+<button data-page="gamesPage"><span>🎲</span>Игры для двоих</button>
+<button data-page="couplePage"><span>✨</span>Наша пара</button>
+<button data-page="photosPage"><span>📷</span>Фото</button>
+</div>
+</div>
+<button id="logout" class="secondary">Выйти из аккаунта</button>
+</section>
+
+<section id="chatPage" class="hidden">
+<div class="card">
+<div class="row" style="align-items:center">
+<button id="backChat" class="secondary">← Назад</button>
+<strong style="flex:1">Наш чат 💌</strong>
+</div>
 <div id="chat" aria-live="polite"></div>
-<div class="row"><input id="message" maxlength="1000" placeholder="Напиши сообщение…"><button id="send">Отправить</button></div>
+<div class="row">
+<input id="message" maxlength="1000" placeholder="Напиши сообщение…">
+<button id="send">Отправить</button>
+</div>
+</div>
 </section>
+
+<section id="lettersPage" class="card hidden">
+<h2>Наши письма ✉️</h2>
+<p>Здесь скоро появятся ваши письма друг другу.</p>
+<button class="secondary back">← На главную</button>
+</section>
+
+<section id="calendarPage" class="card hidden">
+<h2>Наш календарь 📅</h2>
+<p>Здесь будем хранить важные даты.</p>
+<button class="secondary back">← На главную</button>
+</section>
+
+<section id="gamesPage" class="card hidden">
+<h2>Игры для двоих 🎲</h2>
+<p>Здесь скоро появятся ваши совместные игры.</p>
+<button class="secondary back">← На главную</button>
+</section>
+
+<section id="couplePage" class="card hidden">
+<h2>Наша пара ✨</h2>
+<p>Ваше особенное пространство.</p>
+<button class="secondary back">← На главную</button>
+</section>
+
+<section id="photosPage" class="card hidden">
+<h2>Наши фото 📷</h2>
+<p>Здесь скоро появится ваша общая галерея.</p>
+<button class="secondary back">← На главную</button>
+</section>
+
 <p id="status"></p>
+
 </main>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDrenshjTrXt7TycFNmsZboQqKLu7GCJYs",
@@ -49,34 +223,157 @@ const firebaseConfig = {
   messagingSenderId: "1079636148172",
   appId: "1:1079636148172:web:6cc2f891846ccf12742769"
 };
+
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.firestore();
-const $=id=>document.getElementById(id);
-let unsubscribe=null;
-function status(s){$("status").textContent=s}
-function showUser(user){
- $("auth").classList.toggle("hidden",!!user);$("chatCard").classList.toggle("hidden",!user);
- if(unsubscribe){unsubscribe();unsubscribe=null}
- if(user){
-   status("Вы вошли. Если чат пока не загружается, нужно настроить защищённые правила Firestore.");
-   unsubscribe=db.collection("messages").orderBy("createdAt").limit(100).onSnapshot(snap=>{
-     const box=$("chat");box.innerHTML="";
-     snap.forEach(doc=>{
-       const m=doc.data(), item=document.createElement("div");
-       item.className="msg"+(m.uid===user.uid?" mine":"");
-       const meta=document.createElement("div");meta.className="meta";meta.textContent=m.email||"Участник";
-       const body=document.createElement("div");body.textContent=m.text||"";
-       item.append(meta,body);box.append(item);
-     });
-     box.scrollTop=box.scrollHeight;
-   },e=>status("Ошибка доступа к чату: "+e.message));
- }
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const $ = id => document.getElementById(id);
+
+let unsubscribe = null;
+
+function status(s) {
+  $("status").textContent = s;
 }
-$("register").onclick=async()=>{try{const c=await auth.createUserWithEmailAndPassword($("email").value.trim(),$("password").value);status("Аккаунт создан. Ваш UID: "+c.user.uid)}catch(e){status(e.message)}};
-$("login").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}catch(e){status(e.message)}};
-$("logout").onclick=()=>auth.signOut();
-$("send").onclick=async()=>{const text=$("message").value.trim(),u=auth.currentUser;if(!text||!u)return;try{await db.collection("messages").add({text,uid:u.uid,email:u.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("message").value="";status("Сообщение отправлено ❤️")}catch(e){status("Не удалось отправить: "+e.message)}};
-$("message").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click()});
+
+function showPage(page) {
+  ["home","chatPage","lettersPage","calendarPage",
+   "gamesPage","couplePage","photosPage"].forEach(id => {
+    $(id).classList.add("hidden");
+  });
+  $(page).classList.remove("hidden");
+}
+
+function showUser(user) {
+  $("auth").classList.toggle("hidden",!!user);
+  $("home").classList.add("hidden");
+
+  if (unsubscribe) {
+    unsubscribe();
+    unsubscribe = null;
+  }
+
+  if (user) {
+    showPage("home");
+    status("Добро пожаловать ❤️");
+  } else {
+    ["home","chatPage","lettersPage","calendarPage",
+     "gamesPage","couplePage","photosPage"].forEach(id => {
+      $(id).classList.add("hidden");
+    });
+    status("Войдите в свой аккаунт");
+  }
+}
+
+function openChat() {
+  showPage("chatPage");
+
+  if (unsubscribe) return;
+
+  const user = auth.currentUser;
+  if (!user) return;
+
+  unsubscribe = db.collection("messages")
+    .orderBy("createdAt")
+    .limit(100)
+    .onSnapshot(snap => {
+      const box = $("chat");
+      box.innerHTML = "";
+
+      snap.forEach(doc => {
+        const m = doc.data();
+        const item = document.createElement("div");
+        item.className = "msg" + (m.uid === user.uid ? " mine" : "");
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = m.email || "Участник";
+
+        const body = document.createElement("div");
+        body.textContent = m.text || "";
+
+        item.append(meta,body);
+        box.append(item);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }, e => status("Ошибка доступа к чату: " + e.message));
+}
+
+$("login").onclick = async () => {
+  try {
+    await auth.signInWithEmailAndPassword(
+      $("email").value.trim(),
+      $("password").value
+    );
+  } catch(e) {
+    status(e.message);
+  }
+};
+
+$("register").onclick = async () => {
+  try {
+    const c = await auth.createUserWithEmailAndPassword(
+      $("email").value.trim(),
+      $("password").value
+    );
+    status("Аккаунт создан. UID: " + c.user.uid);
+  } catch(e) {
+    status(e.message);
+  }
+};
+
+$("logout").onclick = () => auth.signOut();
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.onclick = () => {
+    if (button.dataset.page === "chatPage") {
+      openChat();
+    } else {
+      showPage(button.dataset.page);
+    }
+  };
+});
+
+$("backChat").onclick = () => showPage("home");
+
+document.querySelectorAll(".back").forEach(button => {
+  button.onclick = () => showPage("home");
+});
+
+$("send").onclick = async () => {
+  const text = $("message").value.trim();
+  const user = auth.currentUser;
+
+  if (!text || !user) return;
+
+  try {
+    await db.collection("messages").add({
+      text,
+      uid:user.uid,
+      email:user.email,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    $("message").value = "";
+    status("Сообщение отправлено ❤️");
+  } catch(e) {
+    status("Не удалось отправить: " + e.message);
+  }
+};
+
+$("message").addEventListener("keydown",e => {
+  if (e.key === "Enter") $("send").click();
+});
+
 auth.onAuthStateChanged(showUser);
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load",() => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
